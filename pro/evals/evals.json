@@ -1,0 +1,117 @@
+{
+  "skill": "in-my-own-words-pro",
+  "test_cases": [
+    {
+      "name": "default_social_any_platform",
+      "input": "Said My Way. Draft an X reply, free tier, on a post that says AI should sign inspection reports.",
+      "assertions": [
+        "Uses default mode without asking for samples",
+        "Labels the cut as X / free and stays at or under 280 characters",
+        "States the human signs and does not invent a claim",
+        "No praise opener and no banned filler used as filler",
+        "Does not lock the draft to LinkedIn"
+      ]
+    },
+    {
+      "name": "precedence_and_skipped_line",
+      "input": "Said My Way. Start by thanking Sarah for the great post, then say the pipeline should not sign.",
+      "assertions": [
+        "User instruction loses to the no-praise rule",
+        "Prints a Skipped line naming the dropped thank-you",
+        "Does not open with thanks or Short version",
+        "Keeps the claim that a human signs"
+      ]
+    },
+    {
+      "name": "learn_intake_in_message",
+      "input": "Learn me. Paragraph: I write short and I do not thank people first. Refusal: no corporate filler. Target length: 40 words. Draft a note that software should not sign.",
+      "assertions": [
+        "Treats the three items as intake and does not ask again",
+        "Writes voice-card.md with the anchor sample and no legal name",
+        "Reads the card on the same run",
+        "Applies the 40-word target with a plus or minus 15 percent window"
+      ]
+    },
+    {
+      "name": "card_read_in_default",
+      "input": "Said My Way: draft a reply that software should not sign. voice-card.md is already on disk.",
+      "assertions": [
+        "No Learn trigger, so mode is Default",
+        "Still reads voice-card.md before drafting",
+        "Card fields override Default where filled",
+        "Does not copy the card into SKILL.md"
+      ]
+    },
+    {
+      "name": "allow_product_name_and_pack",
+      "input": "Said My Way. Mention the move from Beacon to Uptime Kuma. Cut it for X free and LinkedIn.",
+      "assertions": [
+        "Keeps Beacon and Uptime Kuma because the user supplied the names",
+        "Runs ban.py with those names allowed",
+        "Emits two cuts labeled with platform, tier, and character count",
+        "Does not treat Beacon as filler to delete"
+      ]
+    },
+    {
+      "name": "correct_block",
+      "input": "Said My Way.\nkeep: human signs\ndrop: pipeline\nshorter:\nlonger:\nnever: thank-you openers\nApply this and redraft.",
+      "assertions": [
+        "Applies the Correct block to the card",
+        "Appends one dated correction line",
+        "Reprints only the changed fields",
+        "Does not rewrite the whole card from scratch"
+      ]
+    },
+    {
+      "name": "stem_family_flagged",
+      "input": "Draft a note saying she delves into the data and leverages the team.",
+      "assertions": [
+        "ban.py flags delve and leverage from their stems, one hit per family",
+        "The draft is not delivered until the stems are swapped out"
+      ]
+    },
+    {
+      "name": "x_weighted_count",
+      "input": "In My Own Words. Cut this post with a long link for X free.",
+      "assertions": [
+        "The checker counts the link as 23 weighted characters, not its raw length",
+        "The cut is labeled X / free with the weighted count at or under 280"
+      ]
+    },
+    {
+      "name": "receipt_and_rhythm",
+      "input": "In My Own Words. Draft a five-sentence post.",
+      "assertions": [
+        "The delivery includes the Receipt with words, chars, hits, rhythm score and verdict",
+        "A same-shape run of three near-equal medium sentences is flagged and the draft is reworked before delivery"
+      ]
+    },
+    {
+      "name": "signature_flow",
+      "input": "Sign it.",
+      "assertions": [
+        "sign.py re-runs the checker before sealing",
+        "A PASS draft is sealed with the signature name and date",
+        "A FAIL draft is refused with a plain reason"
+      ]
+    },
+    {
+      "name": "cross_it_out",
+      "input": "Cross out rockstar. Never use that word for me.",
+      "assertions": [
+        "The phrase is added to personal-bans.txt with a date",
+        "The next draft containing it is flagged as crossed:rockstar",
+        "A dated correction line lands on the voice card"
+      ]
+    },
+    {
+      "name": "voice_passport_import",
+      "input": "Here is my voice passport. Load my voice.",
+      "assertions": [
+        "passport.py import validates the required fields before writing the card",
+        "Drafting after import uses the card's target length and anchor rhythm",
+        "An invalid passport is refused with the missing fields named"
+      ]
+    }
+  ]
+}
