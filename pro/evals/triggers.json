@@ -1,0 +1,45 @@
+{
+  "skill": "in-my-own-words-pro",
+  "test_cases": [
+    {
+      "input": "In My Own Words, draft this comment",
+      "should_trigger": true
+    },
+    {
+      "input": "Said My Way, draft this comment",
+      "should_trigger": true
+    },
+    {
+      "input": "match my writing on this reply",
+      "should_trigger": true
+    },
+    {
+      "input": "use my voice card and learn me",
+      "should_trigger": true
+    },
+    {
+      "input": "cut this for X free and LinkedIn",
+      "should_trigger": true
+    },
+    {
+      "input": "anti-slop this post so it sounds like a builder",
+      "should_trigger": true
+    },
+    {
+      "input": "apply my correct block and redraft",
+      "should_trigger": true
+    },
+    {
+      "input": "fix the null check in router.py",
+      "should_trigger": false
+    },
+    {
+      "input": "how do I bake dinner rolls",
+      "should_trigger": false
+    },
+    {
+      "input": "what is the capital of Georgia",
+      "should_trigger": false
+    }
+  ]
+}
