@@ -1,0 +1,1 @@
+The model runs the math and writes the log. It does not sign the report. A person checks the job against the site and puts their name on the paper. That split is the product. Software speeds the count. The human still owns the call. Ship the draft only after that check.
